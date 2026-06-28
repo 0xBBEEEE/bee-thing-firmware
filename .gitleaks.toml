@@ -1,0 +1,17 @@
+title = "Bee Thing Firmware gitleaks configuration"
+
+[allowlist]
+description = "Ignore local ignored files and false positive config-key comparisons."
+paths = [
+  '''^provisioning\.local\.json$''',
+  '''^provisioning\..*\.local\.json$''',
+  '''^\.pio/''',
+  '''^\.mypy_cache/''',
+  '''^tools/bee-config/\.venv/''',
+  '''^tools/bee-config/\.mypy_cache/''',
+  '''^tools/bee-config/\.ruff_cache/''',
+]
+regexes = [
+  '''key == \"hx711\\.(scale_factor|tare_offset)\"''',
+  '''strcmp\(key, \"hx711\\.(scale_factor|tare_offset)\"\)''',
+]

@@ -1,0 +1,8 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/tools/bee-config/.venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/tools/bee-config"
+    ],
+    "ruff.configuration": "${workspaceFolder}/tools/bee-config/pyproject.toml"
+}

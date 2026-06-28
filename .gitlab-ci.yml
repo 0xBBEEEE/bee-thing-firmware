@@ -1,0 +1,56 @@
+stages:
+  - test
+  - build
+
+default:
+  image: python:3.12-bookworm
+  interruptible: true
+
+firmware:test:
+  stage: test
+  cache:
+    key: platformio
+    paths:
+      - .platformio/
+  variables:
+    PLATFORMIO_CORE_DIR: "$CI_PROJECT_DIR/.platformio"
+  before_script:
+    - python -m pip install --upgrade platformio
+  script:
+    - pio test -e native
+    - pio test -e native_cellular
+
+firmware:build:
+  stage: build
+  cache:
+    key: platformio
+    paths:
+      - .platformio/
+  variables:
+    PLATFORMIO_CORE_DIR: "$CI_PROJECT_DIR/.platformio"
+  before_script:
+    - python -m pip install --upgrade platformio
+  script:
+    - pio run -e esp32dev_wifi_hx711
+    - pio run -e super_mini_esp32_s3_wifi_hx711
+    - pio run -e waveshare_esp32_s3_a7670e_wifi_hx711
+    - pio run -e waveshare_esp32_s3_a7670e_4g_hx711
+
+host-cli:quality:
+  stage: test
+  cache:
+    key:
+      files:
+        - tools/bee-config/uv.lock
+    paths:
+      - tools/bee-config/.venv/
+      - tools/bee-config/.uv-cache/
+  variables:
+    UV_CACHE_DIR: "$CI_PROJECT_DIR/tools/bee-config/.uv-cache"
+  before_script:
+    - python -m pip install --upgrade uv
+  script:
+    - cd tools/bee-config
+    - uv run --python 3.12 --extra dev ruff check .
+    - uv run --python 3.12 --extra dev ruff format --check .
+    - uv run --python 3.12 --extra dev mypy
